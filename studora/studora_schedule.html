@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Study Schedule</title>
+    <link rel="stylesheet" href="studora_get.css">
+    <link rel="stylesheet" href="studora_schedule.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="studora_logo.png" class="logo-icon" alt="Studora logo">
+            <span class="logo-text">STUDORA</span>
+        </div>
+        <nav class="nav-links">
+            <a href="STUDORA.html">HOME</a>
+            <a href="studora_features.html">FEATURES</a>
+            <a href="studora_about.html">ABOUT</a>
+        </nav>
+    </header>
+
+    <main class="box">
+        <section class="para">
+            <a href="studora_get.html" class="back-link" aria-label="Back to subjects">
+                <img src="back.png" alt="Back">
+            </a>
+            <h3>Your weekly study schedule</h3>
+        </section>
+
+        <p class="subtext">Higher priority subjects get the earliest slots each day.</p>
+
+        <div id="content">
+            <div id="metrics" class="metrics"></div>
+            <div id="warnings" class="warnings"></div>
+
+            <div class="week-scroll">
+                <div id="week" class="week"></div>
+            </div>
+
+            <div class="legend">
+                <span class="dot dot-high">High priority</span>
+                <span class="dot dot-medium">Medium priority</span>
+                <span class="dot dot-low">Low priority</span>
+            </div>
+
+            <div class="actions">
+                <a href="studora_get.html" class="btn btn-outline">Edit subjects</a>
+                <button type="button" class="btn btn-purple" onclick="window.print()">Print schedule</button>
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+            <h2>No subjects yet</h2>
+            <p>Add your subjects first and we’ll build your schedule.</p>
+            <a href="studora_get.html" class="btn btn-purple">Add subjects</a>
+        </div>
+    </main>
+
+    <script src="studora_common.js"></script>
+    <script src="studora_schedule.js"></script>
+</body>
+</html>

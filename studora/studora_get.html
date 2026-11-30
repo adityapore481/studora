@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started</title>
+    <link rel="stylesheet" href="studora_get.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <img src="studora_logo.png" class="logo-icon" alt="Studora logo">
+            <span class="logo-text">STUDORA</span>
+        </div>
+        <nav class="nav-links">
+            <a href="STUDORA.html" class="active">HOME</a>
+            <a href="studora_features.html">FEATURES</a>
+            <a href="studora_about.html">ABOUT</a>
+        </nav>
+    </header>
+
+    <main class="box">
+        <section class="para">
+            <a href="STUDORA.html" class="back-link" aria-label="Back to home">
+                <img src="back.png" alt="Back">
+            </a>
+            <h3>Create your study plan</h3>
+        </section>
+
+        <p class="subtext">Add your subjects and fill in the details to get a personalized schedule.</p>
+
+        <div class="panels">
+            <!-- LEFT: add-subject form -->
+            <section class="inner-box-left">
+                <div class="item">
+                    <img src="books.png" alt="">
+                    <h2>Add Subject</h2>
+                </div>
+
+                <!-- Row 1: Subject Name + Difficulty -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name <span class="required">*</span></label>
+                        <input type="text" id="subjectName" placeholder="e.g., Python">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="difficultyLabel">Difficulty Level <span class="required">*</span></label>
+                        <div class="pill-group" role="radiogroup" aria-labelledby="difficultyLabel">
+                            <input type="radio" id="diff-low" name="difficulty" value="Low">
+                            <label for="diff-low" class="pill-btn">Low</label>
+
+                            <input type="radio" id="diff-medium" name="difficulty" value="Medium">
+                            <label for="diff-medium" class="pill-btn">Medium</label>
+
+                            <input type="radio" id="diff-high" name="difficulty" value="High" checked>
+                            <label for="diff-high" class="pill-btn">High</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Preparation + Duration -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label id="prepLabel">Preparation Level <span class="required">*</span></label>
+                        <div class="pill-group" role="radiogroup" aria-labelledby="prepLabel">
+                            <input type="radio" id="prep-strong" name="preparation" value="Strong">
+                            <label for="prep-strong" class="pill-btn">Strong</label>
+
+                            <input type="radio" id="prep-average" name="preparation" value="Average">
+                            <label for="prep-average" class="pill-btn">Average</label>
+
+                            <input type="radio" id="prep-weak" name="preparation" value="Weak" checked>
+                            <label for="prep-weak" class="pill-btn">Weak</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studyDuration">Study Duration <span class="required">*</span></label>
+                        <select id="studyDuration" class="form-select">
+                            <option value="30">30 Minutes</option>
+                            <option value="45">45 Minutes</option>
+                            <option value="60" selected>60 Minutes</option>
+                            <option value="90">90 Minutes</option>
+                            <option value="120">120 Minutes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Available Days + Available Time -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label id="daysLabel">Available Days <span class="required">*</span></label>
+                        <div class="pill-group" role="group" aria-labelledby="daysLabel">
+                            <input type="checkbox" id="mon" name="available" value="Monday">
+                            <label for="mon" class="pill-btn">MON</label>
+
+                            <input type="checkbox" id="tues" name="available" value="Tuesday">
+                            <label for="tues" class="pill-btn">TUES</label>
+
+                            <input type="checkbox" id="wed" name="available" value="Wednesday">
+                            <label for="wed" class="pill-btn">WED</label>
+
+                            <input type="checkbox" id="thur" name="available" value="Thursday">
+                            <label for="thur" class="pill-btn">THUR</label>
+
+                            <input type="checkbox" id="fri" name="available" value="Friday">
+                            <label for="fri" class="pill-btn">FRI</label>
+
+                            <input type="checkbox" id="sat" name="available" value="Saturday">
+                            <label for="sat" class="pill-btn">SAT</label>
+
+                            <input type="checkbox" id="sun" name="available" value="Sunday">
+                            <label for="sun" class="pill-btn">SUN</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTime">Available Time <span class="required">*</span></label>
+                        <div class="time-range">
+                            <input type="time" id="startTime" value="18:00" aria-label="Start time">
+                            <span>to</span>
+                            <input type="time" id="endTime" value="20:00" aria-label="End time">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <p id="formError" class="form-error" role="alert"></p>
+                    <button type="button" id="addSubjectBtn" class="btn btn-blue">+ Add Subject</button>
+                </div>
+            </section>
+
+            <!-- RIGHT: subject list (filled by get_started.js) -->
+            <section class="inner-box-right">
+                <h2>Your Subjects</h2>
+                <div id="subjectList"></div>
+            </section>
+        </div>
+
+        <div class="tip-bar">
+            <p><strong>Tip!</strong> Add all your subjects and click “Generate Schedule” to get your personalized study plan.</p>
+            <div class="tip-action">
+                <p id="generateError" class="form-error" role="alert"></p>
+                <button type="button" id="generateBtn" class="btn btn-purple">Generate Schedule →</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="studora_common.js"></script>
+    <script src="get_started.js"></script>
+</body>
+</html>

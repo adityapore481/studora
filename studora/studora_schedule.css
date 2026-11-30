@@ -1,0 +1,243 @@
+/* ==========================================================
+   Studora – Schedule page (loads after studora_get.css)
+   ========================================================== */
+
+/* Make the HTML "hidden" attribute always win over display rules */
+[hidden] {
+    display: none !important;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ---------- Summary cards ---------- */
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.metric {
+    background: #e5ebef;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+
+.metric p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.metric strong {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2d51f0;
+}
+
+/* ---------- Warnings ---------- */
+.warnings:empty {
+    display: none;
+}
+
+.warnings {
+    background: #fff1cc;
+    border: 1px solid #f0d58a;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    color: #7a4a00;
+}
+
+.warnings ul {
+    margin: 6px 0 6px 20px;
+}
+
+/* ---------- Weekly grid ---------- */
+.week-scroll {
+    overflow-x: auto;
+}
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(120px, 1fr));
+    gap: 10px;
+    min-width: 700px;
+}
+
+.day-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.day-head {
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 10px 0;
+    background: #e5ebef;
+    border-radius: 10px;
+}
+
+.session {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.session b {
+    font-size: 0.95rem;
+}
+
+.session-high   { background: #ffe1e1; color: #c62828; }
+.session-medium { background: #fff1cc; color: #b26a00; }
+.session-low    { background: #dcf5e1; color: #2e7d32; }
+
+.free-day {
+    text-align: center;
+    padding: 14px 6px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border: 1px dashed #b8bfc4;
+    border-radius: 10px;
+}
+
+/* ---------- Legend + actions ---------- */
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.dot::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 3px;
+}
+.dot-high::before   { background: #ffb3b3; }
+.dot-medium::before { background: #f6d77a; }
+.dot-low::before    { background: #9edaa9; }
+
+.actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.empty-state p {
+    color: var(--text-muted);
+}
+
+@media (max-width: 800px) {
+    .metrics { grid-template-columns: 1fr; }
+}
+
+/* Page size must live outside @media for PDF export to respect it */
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html,
+    body {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        background: #ffffff;
+    }
+
+    body::before,
+    body::after,
+    .navbar,
+    .actions,
+    .back-link {
+        display: none;
+    }
+
+    .box {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: #ffffff;
+        gap: 8px;
+    }
+
+    /* Original heading line-height (0.1em) clips the text when printed */
+    .para {
+        line-height: 1.3;
+        font-size: 1.2rem;
+    }
+
+    .subtext {
+        margin-left: 0;
+    }
+
+    #content {
+        gap: 12px;
+    }
+
+    .metric {
+        padding: 8px 14px;
+    }
+
+    .metric strong {
+        font-size: 1.2rem;
+    }
+
+    /* Let the 7-day grid shrink to the page instead of being clipped */
+    .week-scroll {
+        overflow: visible;
+    }
+
+    .week {
+        min-width: 0;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .day-head {
+        padding: 6px 0;
+    }
+
+    .session {
+        padding: 6px 8px;
+        font-size: 0.7rem;
+    }
+
+    .session b {
+        font-size: 0.8rem;
+    }
+
+    .day-col,
+    .session {
+        break-inside: avoid;
+    }
+}

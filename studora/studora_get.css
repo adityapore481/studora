@@ -1,0 +1,458 @@
+/* ==========================================================
+   Studora – Get Started page
+   ========================================================== */
+
+/* ---------- Reset & variables ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #0f62fe;
+    --primary-purple: #695cfe;
+    --text-dark: #161616;
+    --text-muted: #525252;
+    --bg-light: #f4f7fb;
+    --font-main: 'Inter', sans-serif;
+
+    --space-row: 24px;      /* gap between form rows / columns */
+}
+
+/* ---------- Page background ---------- */
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+/* top-right curve (lavender) */
+body::before {
+    top: 0;
+    right: 0;
+    width: 44%;
+    height: 48vh;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L140 0 L140 90 C100 80 70 40 0 0 Z' fill='%23E1DEFF'/%3E%3C/svg%3E");
+}
+
+/* bottom-left curve (sky blue) */
+body::after {
+    bottom: 0;
+    left: 0;
+    width: 38%;
+    height: 34vh;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70 L0 0 C50 10 90 50 150 70 Z' fill='%23CDE6FF'/%3E%3C/svg%3E");
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: auto;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    color: #0c4ea3;
+}
+
+.nav-links {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-dark);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-purple {
+    background-color: var(--primary-purple);
+    color: #ffffff;
+}
+.btn-purple:hover {
+    background-color: #5346e0;
+    transform: translateY(-2px);
+}
+
+.btn-blue {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+.btn-blue:hover {
+    background-color: #0353e9;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid #525252;
+    color: var(--text-dark);
+}
+.btn-outline:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+
+/* ---------- Page layout ---------- */
+.box {
+    width: 95%;
+    min-height: 550px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #F7FBFC;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.para {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(48, 103, 241);
+    line-height: 0.1em;
+    font-size: 1.3rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+.para img {
+    width: 35px;
+    height: auto;
+}
+
+.para img:hover {
+    transform: scale(1.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.subtext {
+    color: var(--text-dark);
+    font-size: 0.8rem;
+    margin-left: 40px;
+}
+
+.panels {
+    display: flex;
+    gap: 20px;
+    min-height: 600px;
+    align-items: stretch;
+}
+
+/* ---------- Left panel (form) ---------- */
+.inner-box-left {
+    flex: 3;
+    background-color: #e5ebef;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #2d51f0;
+}
+
+.item img {
+    width: 6%;
+    height: auto;
+    border-radius: 2px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-row);
+    width: 100%;
+}
+
+.form-row.full {
+    grid-template-columns: 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.form-group > label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.required {
+    color: #e11d48;
+}
+
+.form-error {
+    color: #e11d48;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+    margin-bottom: 6px;
+}
+
+#addSubjectBtn {
+    width: 100%;
+}
+
+/* Text input + select (shared look) */
+.form-group input[type="text"],
+.form-group input[type="time"],
+.form-select {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="time"]:focus,
+.form-select:focus {
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 3px rgba(105, 92, 254, 0.15);
+}
+
+.form-select {
+    padding-right: 40px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23525252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* ---------- Pill buttons (radio / checkbox) ---------- */
+.pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Visually hidden but still keyboard-focusable */
+.pill-group input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+    border-color: var(--primary-purple);
+    background-color: #f8f7ff;
+}
+
+.pill-group input:checked + .pill-btn {
+    background-color: var(--primary-purple);
+    border-color: var(--primary-purple);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.pill-group input:checked + .pill-btn::before {
+    content: "✓";
+    font-weight: bold;
+}
+
+.pill-group input:focus-visible + .pill-btn {
+    outline: 2px solid var(--primary-purple);
+    outline-offset: 2px;
+}
+
+/* ---------- Right panel (subject list) ---------- */
+.inner-box-right {
+    flex: 2;
+    background-color: rgb(246, 246, 255);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.inner-box-right h2 {
+    font-size: 1.2rem;
+    color: #2d51f0;
+    margin: 6px 0 14px;
+}
+
+.empty-msg {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 12px;
+}
+
+.subject-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #ffffff;
+    border: 1px solid #d9dde0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.subject-info h4 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.subject-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.badge-high   { background: #ffe1e1; color: #c62828; }
+.badge-medium { background: #fff1cc; color: #b26a00; }
+.badge-low    { background: #dcf5e1; color: #2e7d32; }
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+.delete-btn:hover {
+    transform: scale(1.2);
+}
+
+
+/* ---------- Time range + tip bar ---------- */
+.time-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+}
+
+.tip-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding: 16px 20px;
+    background: #ecebff;
+    border: 1px solid rgba(105, 92, 254, 0.2);
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.tip-bar strong {
+    color: var(--primary-purple);
+}
+
+.tip-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.tip-action .form-error {
+    margin: 0;
+    min-height: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .panels   { flex-direction: column; }
+    .form-row { grid-template-columns: 1fr; }
+}

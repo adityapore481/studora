@@ -1,0 +1,296 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1a2332;
+    background-color: #f8fafc;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    min-height: calc(100vh - 85px); 
+    padding: 0 4% 4% 4%;
+    gap: 40px;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    background: transparent;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    color: #1e56d7;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    text-decoration: none;
+    color: #52668d;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.nav-links a img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+
+.nav-links a:hover {
+    color: #1e56d7;
+     transform: translateY(-1px);
+}
+
+/* ==========================================
+   3. LEFT SIDE (HERO / FEATURES)
+   ========================================== */
+.left-container {
+    flex: 1;
+    padding: 60px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+}
+
+.header-group h1 {
+    color: #1a2332;
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -1px;
+}
+
+.header-group h1 span {
+    color: #1e56d7;
+}
+
+.header-group .subtitle {
+    color: #52668d; /* Darker for better contrast */
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 48px;
+    max-width: 90%;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: translateX(6px);
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    background: white;
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(30, 86, 215, 0.05);
+}
+
+.feature-text h3 {
+    color: #1a2332;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.feature-text p {
+    color: #64748b; /* Sharper contrast text */
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   4. RIGHT SIDE (SIGNUP FORM CARD)
+   ========================================== */
+.right-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signup-form {
+    width: 100%;
+    max-width: 520px;
+    padding: 50px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04); /* Softer, modern shadow */
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.signup-form h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a2332;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.signup-form p {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 15px;
+    color: #1a2332;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #1e56d7;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(30, 86, 215, 0.1);
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #1e56d7;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(30, 86, 215, 0.2);
+}
+
+button:hover {
+    background: #1845b2;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(30, 86, 215, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+.login-link a {
+    color: #1e56d7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   5. RESPONSIVE BREAKPOINTS
+   ========================================== */
+@media (max-width: 992px) {
+    main {
+        flex-direction: column;
+        padding: 20px;
+        gap: 30px;
+    }
+    
+    .left-container {
+        padding: 40px;
+    }
+    
+    .signup-form {
+        max-width: 100%;
+        padding: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    
+    .left-container {
+        padding: 30px 20px;
+    }
+    
+    .header-group h1 {
+        font-size: 2rem;
+    }
+    
+    .signup-form {
+        padding: 30px 20px;
+    }
+}

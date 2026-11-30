@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Studora | Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <img src="studora_logo.png" alt="Studora Logo">
+            <div>
+                <h2>STUDORA</h2>
+                <p>AI Study Planner</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="active">📊 Dashboard</a>
+            <a href="#">📚 Subjects</a>
+            <a href="#">📝 AI Study Planner</a>
+            <a href="#">☑️ Today's Plan</a>
+            <a href="#">📋 Exams</a>
+            <a href="#">📈 Progress Tracker</a>
+            <a href="#">📅 Calendar</a>
+            <a href="#">📒 Notes</a>
+            <a href="#">📁 Study Materials</a>
+            <a href="#">👤 Profile</a>
+            <a href="#">⚙️ Settings</a>
+
+        </nav>
+
+        <div class="planner-box">
+            <h3>Need help planning?</h3>
+            <p>Let our AI create the perfect study plan for you.</p>
+            <button>Generate Plan ✨</button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <h2>Dashboard</h2>
+
+            <div class="topbar-right">
+                <input type="search" placeholder="Search anything...">
+
+                <span>🔔</span>
+
+                <div class="user-profile">
+                    <img src="profile.jpg" alt="Profile">
+                    <span>name</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD BODY -->
+        <div class="dashboard-body">
+
+            <div class="welcome">
+                <h1>Good Morning, Student! 👋</h1>
+                <p>Stay consistent, stay focused and make progress every day.</p>
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-cards">
+
+                <div class="summary-card">
+                    <h2>📘</h2>
+                    <h3>12</h3>
+                    <p>Subjects</p>
+                    <small>Manage your subjects</small>
+                </div>
+
+                <div class="summary-card">
+                    <h2>📅</h2>
+                    <h3>8</h3>
+                    <p>Tasks Today</p>
+                    <small>3 Completed</small>
+                </div>
+
+                <div class="summary-card">
+                    <h2>⏱️</h2>
+                    <h3>4.5</h3>
+                    <p>Study Hours</p>
+                    <small>Today</small>
+                </div>
+
+                <div class="summary-card">
+                    <h2>🏆</h2>
+                    <h3>78%</h3>
+                    <p>Overall Progress</p>
+                    <small>Keep it up!</small>
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD GRID -->
+            <section class="dashboard-grid">
+
+                <div class="left-content">
+
+                    <!-- STUDY PROGRESS -->
+                    <div class="panel">
+                        <h2>Study Progress</h2>
+                        <p>Your weekly study performance will appear here.</p>
+                        <div class="chart-placeholder">
+                            📊 Weekly Study Chart
+                        </div>
+                    </div>
+
+                    <!-- SUBJECT OVERVIEW -->
+                    <div class="panel">
+                        <h2>Subjects Overview</h2>
+
+                        <div class="subject-list">
+
+                            <div class="subject-card">
+                                <h3>Data Structures</h3>
+                                <p>85% Completed</p>
+                            </div>
+
+                            <div class="subject-card">
+                                <h3>DBMS</h3>
+                                <p>72% Completed</p>
+                            </div>
+
+                            <div class="subject-card">
+                                <h3>Discrete Maths</h3>
+                                <p>65% Completed</p>
+                            </div>
+
+                            <div class="subject-card">
+                                <h3>Artificial Intelligence</h3>
+                                <p>80% Completed</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT CONTENT -->
+                <div class="right-content">
+
+                    <!-- CALENDAR -->
+                    <div class="panel">
+                        <h2>Calendar</h2>
+                        <p>Your study calendar will appear here.</p>
+                    </div>
+
+                    <!-- TODAY'S PLAN -->
+                    <div class="panel">
+                        <h2>Today's Plan</h2>
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <span>Data Structures Revision</span>
+                        </div>
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <span>Database Management System</span>
+                        </div>
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <span>Discrete Mathematics</span>
+                        </div>
+
+                        <div class="task">
+                            <input type="checkbox">
+                            <span>AI Assignment</span>
+                        </div>
+
+                        <button class="add-task">+ Add New Task</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MOTIVATIONAL QUOTE -->
+            <section class="quote">
+                <h2>❝</h2>
+                <div>
+                    <p>The secret of getting ahead is getting started.</p>
+                    <small>— Mark Twain</small>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
